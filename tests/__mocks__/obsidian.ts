@@ -188,6 +188,52 @@ export class PluginSettingTab {
   }
 }
 
+export class Modal {
+  app: App;
+  containerEl: HTMLElement;
+  modalEl: HTMLElement;
+  titleEl: HTMLElement;
+  contentEl: HTMLElement;
+
+  constructor(app: App) {
+    this.app = app;
+    this.containerEl = document.createElement("div");
+    this.containerEl.className = "modal-container";
+    this.modalEl = document.createElement("div");
+    this.modalEl.className = "modal";
+    this.titleEl = document.createElement("div");
+    this.titleEl.className = "modal-title";
+    this.contentEl = document.createElement("div");
+    this.contentEl.className = "modal-content";
+    this.modalEl.appendChild(this.titleEl);
+    this.modalEl.appendChild(this.contentEl);
+    this.containerEl.appendChild(this.modalEl);
+  }
+
+  setTitle(title: string): this {
+    this.titleEl.textContent = title;
+    return this;
+  }
+
+  open(): void {
+    document.body.appendChild(this.containerEl);
+    this.onOpen();
+  }
+
+  close(): void {
+    this.onClose();
+    this.containerEl.remove();
+  }
+
+  onOpen(): void {
+    // Subclasses override this method.
+  }
+
+  onClose(): void {
+    // Subclasses override this method.
+  }
+}
+
 export class DropdownComponent {
   selectEl: HTMLSelectElement;
   private changeHandler: ((value: string) => void | Promise<void>) | null = null;

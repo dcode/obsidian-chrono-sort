@@ -1,5 +1,6 @@
 import { type App, PluginSettingTab, Setting } from "obsidian";
 import { createFolderRule } from "./defaults";
+import { FolderRuleModal } from "./folder-rule-modal";
 import { getAvailableLocales } from "./locale";
 import type {
   ChronoSortSettings,
@@ -15,6 +16,23 @@ export interface ChronoSortPluginLike {
   settings: ChronoSortSettings;
   saveSettings(): Promise<void>;
   getMoment(): MomentLike | undefined;
+}
+
+const ORDER_LABELS: Readonly<Record<RuleSortOrder, string>> = {
+  default: "Default order",
+  asc: "Ascending",
+  desc: "Descending",
+};
+
+const PLACEMENT_LABELS: Readonly<Record<RulePeriodNotePlacement, string>> = {
+  default: "Default placement",
+  start: "Period start",
+  end: "Period end",
+};
+
+export function formatRuleSummary(rule: FolderRule): string {
+  const scopeLabel = rule.recursive ? "Includes subfolders" : "Folder only";
+  return `${ORDER_LABELS[rule.order]} · ${PLACEMENT_LABELS[rule.periodNotePlacement]} · ${scopeLabel}`;
 }
 
 function nextRuleId(existing: readonly FolderRule[]): string {
@@ -106,11 +124,18 @@ export class ChronoSortSettingTab extends PluginSettingTab {
         button
           .setButtonText("Add folder rule")
           .setCta()
-          .onClick(async () => {
+          .onClick(() => {
             const id = nextRuleId(this.plugin.settings.includeFolders);
-            this.plugin.settings.includeFolders.push(createFolderRule(id));
-            await this.plugin.saveSettings();
-            this.display();
+            const modal = new FolderRuleModal(this.app, {
+              mode: "add",
+              initialRule: createFolderRule(id),
+              onSubmit: async (rule) => {
+                this.plugin.settings.includeFolders.push(rule);
+                await this.plugin.saveSettings();
+                this.display();
+              },
+            });
+            modal.open();
           }),
       );
 
@@ -122,33 +147,32 @@ export class ChronoSortSettingTab extends PluginSettingTab {
       return;
     }
 
+    const listEl = containerEl.createDiv({ cls: "chrono-sort-rules-list" });
     for (const [index, rule] of this.plugin.settings.includeFolders.entries()) {
-      this.renderFolderRule(containerEl, rule, index);
+      this.renderFolderRuleRow(listEl, rule, index);
     }
   }
 
-  private renderFolderRule(containerEl: HTMLElement, rule: FolderRule, index: number): void {
-    const ruleContainer = containerEl.createDiv({ cls: "chrono-sort-rule-item" });
-
-    new Setting(ruleContainer)
-      .setName(`Folder pattern #${index + 1}`)
-      .setDesc("Folder path, wildcard (*, **, ...), or date tokens ([YYYY], [MMM], [YYYY-MM-DD]).")
-      .addText((text) =>
-        text
-          .setPlaceholder("Journal/[YYYY]/[MMM]")
-          .setValue(rule.pattern)
-          .onChange(async (value) => {
-            rule.pattern = value;
-            await this.plugin.saveSettings();
-          }),
-      )
-      .addToggle((toggle) =>
-        toggle
-          .setTooltip("Enable or disable this rule")
-          .setValue(rule.enabled)
-          .onChange(async (value) => {
-            rule.enabled = value;
-            await this.plugin.saveSettings();
+  private renderFolderRuleRow(listEl: HTMLElement, rule: FolderRule, index: number): void {
+    const displayName = rule.pattern.trim().length > 0 ? rule.pattern : "(Empty pattern)";
+    const setting = new Setting(listEl)
+      .setName(displayName)
+      .setDesc(formatRuleSummary(rule))
+      .addExtraButton((button) =>
+        button
+          .setIcon("settings")
+          .setTooltip("Edit rule")
+          .onClick(() => {
+            const modal = new FolderRuleModal(this.app, {
+              mode: "edit",
+              initialRule: rule,
+              onSubmit: async (updated) => {
+                this.plugin.settings.includeFolders[index] = updated;
+                await this.plugin.saveSettings();
+                this.display();
+              },
+            });
+            modal.open();
           }),
       )
       .addExtraButton((button) =>
@@ -160,40 +184,19 @@ export class ChronoSortSettingTab extends PluginSettingTab {
             await this.plugin.saveSettings();
             this.display();
           }),
-      );
-
-    new Setting(ruleContainer).setName("Sort order").addDropdown((dropdown) =>
-      dropdown
-        .addOption("default", "Use default")
-        .addOption("asc", "Ascending (oldest first)")
-        .addOption("desc", "Descending (newest first)")
-        .setValue(rule.order)
-        .onChange(async (value) => {
-          rule.order = value as RuleSortOrder;
-          await this.plugin.saveSettings();
-        }),
-    );
-
-    new Setting(ruleContainer).setName("Period note placement").addDropdown((dropdown) =>
-      dropdown
-        .addOption("default", "Use default")
-        .addOption("start", "Beginning of period")
-        .addOption("end", "End of period")
-        .setValue(rule.periodNotePlacement)
-        .onChange(async (value) => {
-          rule.periodNotePlacement = value as RulePeriodNotePlacement;
-          await this.plugin.saveSettings();
-        }),
-    );
-
-    new Setting(ruleContainer)
-      .setName("Include subfolders")
-      .setDesc("Apply this rule recursively to nested subfolders beneath matching folders.")
+      )
       .addToggle((toggle) =>
-        toggle.setValue(rule.recursive).onChange(async (value) => {
-          rule.recursive = value;
-          await this.plugin.saveSettings();
-        }),
+        toggle
+          .setTooltip("Enable or disable this rule")
+          .setValue(rule.enabled)
+          .onChange(async (value) => {
+            rule.enabled = value;
+            setting.settingEl.classList.toggle("chrono-sort-rule-disabled", !value);
+            await this.plugin.saveSettings();
+          }),
       );
+
+    setting.settingEl.classList.add("chrono-sort-rule-row");
+    setting.settingEl.classList.toggle("chrono-sort-rule-disabled", !rule.enabled);
   }
 }

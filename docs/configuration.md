@@ -49,14 +49,17 @@ finer periods at the start, and after finer periods at the end.
 When the **Include folders** list is **empty**, Chrono Sort applies automatically to every folder in
 your vault using the global default settings.
 
-Once you add one or more folder rules, Chrono Sort restricts sorting to matching folders only. Each
-rule lets you configure:
+Once you add one or more folder rules, Chrono Sort restricts sorting to matching folders only.
+Rules appear in a compact summary list—similar to Obsidian's **Installed plugins** view—where each
+row displays the folder pattern, a summary of its active options, an **Edit** button, a **Remove**
+button, and an **Enable/Disable** toggle. Clicking **Add folder rule** or the **Edit** icon opens a
+modal to configure:
 
 - **Folder pattern**: Literal path, wildcard, or date-token pattern
-- **Enabled toggle**: Temporarily pause a rule without deleting it
 - **Sort order**: `Use default`, `Ascending`, or `Descending`
 - **Period note placement**: `Use default`, `Beginning of period`, or `End of period`
 - **Include subfolders**: Recursively apply the rule to nested subfolders
+- **Enabled**: Temporarily pause a rule without deleting it
 
 ### Pattern Syntax
 

@@ -1,35 +1,29 @@
-.chrono-sort-rules-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 1.25em;
-  margin-bottom: 0.5em;
+.chrono-sort-rules-list {
+  margin-top: 0.25em;
+  border-top: 1px solid var(--background-modifier-border);
 }
 
-.chrono-sort-rule-item {
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 6px;
-  padding: 0.75em;
-  margin-bottom: 0.75em;
-  background-color: var(--background-secondary);
+.chrono-sort-rule-row {
+  padding-top: 0.65em;
+  padding-bottom: 0.65em;
 }
 
-.chrono-sort-rule-item .setting-item {
-  border-top: none;
-  padding-top: 0.4em;
-  padding-bottom: 0.4em;
-}
-
-.chrono-sort-rule-item .setting-item:first-child {
-  padding-top: 0;
-}
-
-.chrono-sort-rule-item .setting-item:last-child {
-  padding-bottom: 0;
+.chrono-sort-rule-disabled .setting-item-info {
+  opacity: 0.55;
 }
 
 .chrono-sort-empty-state {
   color: var(--text-muted);
   font-style: italic;
   margin: 0.5em 0 1em;
+}
+
+.chrono-sort-modal-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-smaller);
+  margin: -0.5em 0 0.75em;
+}
+
+.chrono-sort-modal-error:empty {
+  display: none;
 }
