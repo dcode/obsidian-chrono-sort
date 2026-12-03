@@ -1,0 +1,54 @@
+{
+  "name": "obsidian-chrono-sort",
+  "version": "0.1.0",
+  "description": "Sort date-based folders and notes chronologically in Obsidian's File Explorer.",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "npm run typecheck && node esbuild.config.mjs production && npm run verify:bundle",
+    "verify:bundle": "node scripts/verify-bundle.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "lint:md": "rumdl check .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "format:md": "rumdl fmt .",
+    "check": "biome check .",
+    "check:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "version": "node version-bump.mjs && git add manifest.json versions.json",
+    "docs:build": "uv run --with zensical zensical build",
+    "docs:serve": "uv run --with zensical zensical serve"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "chronological",
+    "sort",
+    "daily-notes",
+    "periodic-notes"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dcode/obsidian-chrono-sort.git"
+  },
+  "homepage": "https://github.com/dcode/obsidian-chrono-sort#readme",
+  "bugs": {
+    "url": "https://github.com/dcode/obsidian-chrono-sort/issues"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "moment": "^2.31.0",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

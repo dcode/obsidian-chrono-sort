@@ -1,0 +1,35 @@
+.chrono-sort-rules-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25em;
+  margin-bottom: 0.5em;
+}
+
+.chrono-sort-rule-item {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  padding: 0.75em;
+  margin-bottom: 0.75em;
+  background-color: var(--background-secondary);
+}
+
+.chrono-sort-rule-item .setting-item {
+  border-top: none;
+  padding-top: 0.4em;
+  padding-bottom: 0.4em;
+}
+
+.chrono-sort-rule-item .setting-item:first-child {
+  padding-top: 0;
+}
+
+.chrono-sort-rule-item .setting-item:last-child {
+  padding-bottom: 0;
+}
+
+.chrono-sort-empty-state {
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0.5em 0 1em;
+}

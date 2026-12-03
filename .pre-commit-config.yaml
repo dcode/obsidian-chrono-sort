@@ -1,0 +1,46 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.3.10
+    hooks:
+      - id: rumdl
+        args: [--config, .rumdl.toml]
+
+  - repo: local
+    hooks:
+      - id: biome-check
+        name: Biome lint & format check
+        entry: ./node_modules/.bin/biome check --no-errors-on-unmatched
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json, css]
+        pass_filenames: true
+
+      - id: typecheck
+        name: TypeScript strict type check
+        entry: ./node_modules/.bin/tsc --noEmit
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false
+
+      - id: vitest-coverage
+        name: Vitest suite (100% coverage)
+        entry: ./node_modules/.bin/vitest run --coverage
+        language: system
+        types_or: [ts, tsx]
+        pass_filenames: false
+
+      - id: verify-bundle
+        name: Production build & bundle check
+        entry: bash -c "node esbuild.config.mjs production && node scripts/verify-bundle.mjs"
+        language: system
+        files: ^(src/|esbuild\.config\.mjs|package\.json)
+        pass_filenames: false

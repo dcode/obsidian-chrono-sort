@@ -1,0 +1,18 @@
+[project]
+site_name = "Chrono Sort"
+site_url = "https://dcode.github.io/obsidian-chrono-sort/"
+repo_url = "https://github.com/dcode/obsidian-chrono-sort"
+site_description = "Sort date-based folders and files chronologically in Obsidian's File Explorer."
+site_author = "Chrono Sort Contributors"
+docs_dir = "docs"
+site_dir = "site"
+copyright = "Copyright &copy; 2026 Chrono Sort Contributors"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "Configuration" = "configuration.md" },
+  { "Supported Date Formats" = "date-formats.md" },
+  { "How It Works" = "how-it-works.md" },
+  { "Development" = "development.md" },
+]

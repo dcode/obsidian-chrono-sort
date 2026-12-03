@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+main.js
+main.js.map
+dist/
+*.zip
+
+# Coverage
+coverage/
+
+# Zensical / Python docs build
+site/
+.venv/
+.cache/
+.rumdl_cache/
+
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+*.log

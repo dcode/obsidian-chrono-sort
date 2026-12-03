@@ -1,0 +1,10 @@
+[global]
+flavor = "mkdocs"
+respect_gitignore = true
+exclude = ["node_modules", "site", "dist", "coverage"]
+
+[MD013]
+line-length = 100
+code-blocks = false
+tables = false
+reflow = true

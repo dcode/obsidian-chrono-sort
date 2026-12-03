@@ -1,0 +1,92 @@
+name: Release Plugin
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+      - "[0-9]+.[0-9]+.[0-9]+-*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Obsidian Plugin Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Validate semantic version tag
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME}"
+          MANIFEST_VERSION="$(node -p "require('./manifest.json').version")"
+          echo "Tag version: ${TAG_VERSION}"
+          echo "Manifest version on branch: ${MANIFEST_VERSION}"
+
+          if [[ ! "${TAG_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Error: tag (${TAG_VERSION}) is not valid SemVer (expected e.g. 0.1.0 or 0.2.0-beta.1 without a 'v' prefix)."
+            exit 1
+          fi
+
+          if [[ "${TAG_VERSION}" == *-* ]]; then
+            echo "IS_PRERELEASE=true" >> "$GITHUB_ENV"
+            echo "Pre-release detected: release manifest.json will be stamped with ${TAG_VERSION} while keeping main at ${MANIFEST_VERSION}."
+          else
+            echo "IS_PRERELEASE=false" >> "$GITHUB_ENV"
+            if [ "${TAG_VERSION}" != "${MANIFEST_VERSION}" ]; then
+              echo "Error: stable tag (${TAG_VERSION}) does not match manifest.json (${MANIFEST_VERSION}). Run 'npm version ${TAG_VERSION}' first."
+              exit 1
+            fi
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run quality checks and 100% coverage tests
+        run: |
+          npm run check
+          npm run typecheck
+          npm run test:coverage
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package installable plugin bundle
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          PLUGIN_ID="$(node -p "require('./manifest.json').id")"
+
+          mkdir -p "dist/release-assets" "dist/${PLUGIN_ID}"
+
+          # Stamp tag version into packaged manifest.json (keeps main untouched on pre-releases)
+          RELEASE_VERSION="${VERSION}" node -e '
+            const fs = require("node:fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            manifest.version = process.env.RELEASE_VERSION;
+            fs.writeFileSync("dist/release-assets/manifest.json", `${JSON.stringify(manifest, null, 2)}\n`);
+          '
+
+          cp main.js styles.css "dist/release-assets/"
+          cp "dist/release-assets/main.js" "dist/release-assets/manifest.json" "dist/release-assets/styles.css" "dist/${PLUGIN_ID}/"
+
+          (cd dist && zip -r "../${PLUGIN_ID}-${VERSION}.zip" "${PLUGIN_ID}")
+          echo "ZIP_FILE=${PLUGIN_ID}-${VERSION}.zip" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Chrono Sort ${GITHUB_REF_NAME}"
+          generate_release_notes: true
+          prerelease: ${{ env.IS_PRERELEASE }}
+          files: |
+            dist/release-assets/main.js
+            dist/release-assets/manifest.json
+            dist/release-assets/styles.css
+            ${{ env.ZIP_FILE }}
