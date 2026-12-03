@@ -1,7 +1,7 @@
 {
   "id": "chrono-sort",
   "name": "Chrono Sort",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "minAppVersion": "1.5.0",
   "description": "Sort date-based folders and files chronologically in Obsidian's File Explorer with locale support, per-folder rules, and configurable period note placement.",
   "author": "dcode",
