@@ -1,0 +1,184 @@
+name: Deploy Documentation Preview
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, labeled, unlabeled, closed]
+    paths:
+      - "docs/**"
+      - "zensical.toml"
+      - ".github/workflows/docs-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Authorize PR Preview
+    if: github.event.action != 'closed' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    outputs:
+      authorized: ${{ steps.check.outputs.authorized }}
+      head_sha: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check collaborator status or approval label
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const action = context.payload.action;
+            const trustedAssociations = new Set(["OWNER", "MEMBER", "COLLABORATOR"]);
+            const isCollaboratorAuthor = trustedAssociations.has(pr.author_association);
+            const isPreviewLabelEvent =
+              action === "labeled" && context.payload.label?.name === "preview-docs";
+
+            if (isCollaboratorAuthor) {
+              const shouldBuild =
+                action === "opened" ||
+                action === "reopened" ||
+                action === "synchronize" ||
+                isPreviewLabelEvent;
+              core.info(
+                `Author @${pr.user.login} (${pr.author_association}) is a repository collaborator. authorized=${shouldBuild}`,
+              );
+              core.setOutput("authorized", String(shouldBuild));
+              return;
+            }
+
+            // External contributor pushed new commits: revoke prior approval label so
+            // unreviewed changes cannot be published automatically.
+            if (action === "synchronize") {
+              const hasApprovalLabel = pr.labels.some((label) => label.name === "preview-docs");
+              if (hasApprovalLabel) {
+                await github.rest.issues.removeLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  name: "preview-docs",
+                });
+                core.info(
+                  "Removed 'preview-docs' label after new commits from external contributor; re-approval required.",
+                );
+              }
+              core.setOutput("authorized", "false");
+              return;
+            }
+
+            // External contributor PRs require a collaborator with write+ access to apply
+            // the 'preview-docs' label after reviewing the diff.
+            if (isPreviewLabelEvent) {
+              const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                username: context.actor,
+              });
+              const canApprove = ["admin", "maintain", "write"].includes(data.permission);
+              core.info(
+                `Label 'preview-docs' applied by @${context.actor} (permission=${data.permission}). authorized=${canApprove}`,
+              );
+              core.setOutput("authorized", String(canApprove));
+              return;
+            }
+
+            core.info(
+              `External PR from @${pr.user.login} (${pr.author_association}). Add the 'preview-docs' label after reviewing the diff to build a preview.`,
+            );
+            core.setOutput("authorized", "false");
+
+  build:
+    name: Build Preview Site (Unprivileged)
+    needs: authorize
+    if: needs.authorize.outputs.authorized == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Sparse-checkout docs and Zensical config at reviewed SHA
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ needs.authorize.outputs.head_sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            docs
+            zensical.toml
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Configure preview site_url and build Zensical docs
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          python3 -c '
+          import os, re
+          pr = os.environ["PR_NUMBER"]
+          with open("zensical.toml", "r", encoding="utf-8") as f:
+              text = f.read()
+          updated, count = re.subn(
+              r"(?m)^site_url\s*=\s*\"([^\"]+?)/?\"$",
+              lambda m: f"site_url = \"{m.group(1)}/pr-preview/pr-{pr}/\"",
+              text,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Failed to update site_url in zensical.toml")
+          with open("zensical.toml", "w", encoding="utf-8") as f:
+              f.write(updated)
+          '
+          uv run --with zensical zensical build
+
+      - name: Upload built preview site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-preview-pr-${{ github.event.pull_request.number }}
+          path: site
+          retention-days: 1
+
+  deploy:
+    name: Publish Preview to gh-pages
+    needs: [authorize, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Download built preview site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: docs-preview-pr-${{ github.event.pull_request.number }}
+          path: site
+
+      - name: Deploy PR preview on gh-pages
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: deploy
+
+  cleanup:
+    name: Remove PR Preview
+    if: >-
+      github.event.action == 'closed' ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'preview-docs')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Remove PR preview from gh-pages
+        uses: rossjrw/pr-preview-action@v1
+        continue-on-error: true
+        with:
+          source-dir: site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: remove
