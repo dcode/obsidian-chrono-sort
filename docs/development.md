@@ -47,6 +47,22 @@ npm run docs:serve
 npm run docs:build
 ```
 
+Pushes to `main` deploy production docs to the `gh-pages` branch via `Deploy Documentation`. Pull
+requests that modify `docs/` or `zensical.toml` can publish a temporary preview site to
+`pr-preview/pr-<number>/` on `gh-pages` and post a link on the PR:
+
+- **Repository collaborators** (`OWNER`, `MEMBER`, `COLLABORATOR`): Previews build and deploy
+    automatically on PR updates.
+- **External contributors**: Previews do not build automatically. After reviewing the PR diff, a
+    collaborator with write access applies the `preview-docs` label to approve building a preview
+    for that commit. If the contributor pushes new commits, `preview-docs` is automatically removed
+    until a collaborator reviews and re-approves the updated diff.
+- **Cleanup**: Previews are automatically deleted from `gh-pages` when the PR is closed, merged, or
+    when the `preview-docs` label is removed.
+
+In GitHub **Settings → Pages**, set the source to **Deploy from a branch** (`gh-pages` /
+`/ (root)`).
+
 ## Code Quality Standards
 
 - **TypeScript**: Strict compiler flags including `strict`, `noUncheckedIndexedAccess`,
