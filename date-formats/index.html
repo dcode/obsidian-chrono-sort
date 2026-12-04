@@ -1,0 +1,808 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Sort date-based folders and files chronologically in Obsidian&#x27;s File Explorer.">
+      
+      
+        <meta name="author" content="Chrono Sort Contributors">
+      
+      
+        <link rel="canonical" href="https://dcode.github.io/obsidian-chrono-sort/date-formats/">
+      
+      
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../how-it-works/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Supported Date Formats - Chrono Sort</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Chrono Sort" class="md-header__button md-logo" aria-label="Chrono Sort" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Chrono Sort
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Supported Date Formats
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/dcode/obsidian-chrono-sort" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Chrono Sort" class="md-nav__button md-logo" aria-label="Chrono Sort" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Chrono Sort
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dcode/obsidian-chrono-sort" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Date Formats
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported Date Formats
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#granularity-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Granularity Precedence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported Patterns
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Supported Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#daily-notes-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Daily Notes (<code>day</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weekly-notes-week" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Weekly Notes (<code>week</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quarterly-notes-quarter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quarterly Notes (<code>quarter</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monthly-notes-folders-month" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monthly Notes &amp; Folders (<code>month</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yearly-notes-folders-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yearly Notes &amp; Folders (<code>year</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ancestor-year-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ancestor Year Context
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#locale-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Locale Support
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How It Works
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Development
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#granularity-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Granularity Precedence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#supported-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported Patterns
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Supported Patterns">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#daily-notes-day" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Daily Notes (<code>day</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weekly-notes-week" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Weekly Notes (<code>week</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quarterly-notes-quarter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quarterly Notes (<code>quarter</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monthly-notes-folders-month" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Monthly Notes &amp; Folders (<code>month</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#yearly-notes-folders-year" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Yearly Notes &amp; Folders (<code>year</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ancestor-year-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ancestor Year Context
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#locale-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Locale Support
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="supported-date-formats-locales">Supported Date Formats &amp; Locales<a class="headerlink" href="#supported-date-formats-locales" title="Permanent link">&para;</a></h1>
+<p>Chrono Sort recognizes dates and time periods in both <strong>folder names</strong> and <strong>file names</strong> (file
+extensions such as <code>.md</code>, <code>.canvas</code>, or <code>.pdf</code> are stripped automatically before parsing).</p>
+<h2 id="granularity-precedence">Granularity Precedence<a class="headerlink" href="#granularity-precedence" title="Permanent link">&para;</a></h2>
+<p>To prevent coarser patterns from shadowing finer dates (for example, matching <code>2026</code> inside
+<code>2026-12-03</code>), names are parsed from most specific to least specific:</p>
+<ol>
+<li><strong>Daily notes / full dates (<code>day</code>)</strong></li>
+<li><strong>Weekly notes (<code>week</code>)</strong></li>
+<li><strong>Quarterly notes (<code>quarter</code>)</strong></li>
+<li><strong>Monthly notes &amp; folders (<code>month</code>)</strong></li>
+<li><strong>Yearly notes &amp; folders (<code>year</code>)</strong></li>
+</ol>
+<h2 id="supported-patterns">Supported Patterns<a class="headerlink" href="#supported-patterns" title="Permanent link">&para;</a></h2>
+<h3 id="daily-notes-day">Daily Notes (<code>day</code>)<a class="headerlink" href="#daily-notes-day" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ISO &amp; delimited</strong>: <code>2026-12-03</code>, <code>2026.12.03</code>, <code>2026_12_03</code>, <code>2026-12-03 Daily Note</code></li>
+<li><strong>Compact</strong>: <code>20261203</code>, <code>20261203 Meeting</code></li>
+<li><strong>CJK &amp; Korean</strong>: <code>2026年12月3日</code>, <code>2026년 12월 3일</code>, <code>12月3日</code></li>
+<li><strong>Localized month names</strong>:<ul>
+<li><code>2026-Dec-03</code></li>
+<li><code>December 3, 2026</code>, <code>Dec 3rd, 2026</code></li>
+<li><code>3 December 2026</code>, <code>3. Dezember 2026</code>, <code>1er janvier 2026</code></li>
+<li><code>3 de diciembre de 2026</code>, <code>3 декабря 2026</code></li>
+<li>Month + day without year (inherits ancestor folder year if present): <code>Dec 3</code>, <code>3 Dec</code></li>
+</ul>
+</li>
+</ul>
+<p>Invalid calendar dates (such as <code>2026-02-30</code> or <code>2026-13-01</code>) are rejected.</p>
+<h3 id="weekly-notes-week">Weekly Notes (<code>week</code>)<a class="headerlink" href="#weekly-notes-week" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ISO 8601 week with year</strong>: <code>2026-W49</code>, <code>2026-w01</code>, <code>2026 W49</code>, <code>2026W49</code>, <code>2026 Week 49</code>,
+    <code>W49 2026</code>, <code>Week 49, 2026</code></li>
+<li><strong>Standalone week</strong> (inherits ancestor year when available, e.g., inside <code>Journal/2026/Dec/</code>):
+    <code>W49</code>, <code>Week 49</code></li>
+</ul>
+<p>Weeks are validated against the exact ISO 8601 week count for that year (52 or 53 weeks) and span
+Monday <code>00:00:00.000</code> through Sunday <code>23:59:59.999</code> UTC.</p>
+<h3 id="quarterly-notes-quarter">Quarterly Notes (<code>quarter</code>)<a class="headerlink" href="#quarterly-notes-quarter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Year + quarter</strong>: <code>2026-Q1</code>, <code>2026 Q4</code>, <code>2026Q2</code>, <code>Q3 2026</code>, <code>Quarter 4 2026</code></li>
+<li><strong>Standalone quarter</strong> (inherits ancestor year when available): <code>Q1</code>, <code>Q4 Review</code>, <code>Quarter 2</code></li>
+</ul>
+<h3 id="monthly-notes-folders-month">Monthly Notes &amp; Folders (<code>month</code>)<a class="headerlink" href="#monthly-notes-folders-month" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Numeric</strong>: <code>2026-12</code>, <code>2026_05</code>, <code>2026.01</code>, <code>2026年12月</code>, <code>2026년 12월</code></li>
+<li><strong>Localized month name + year</strong>: <code>2026-Dec</code>, <code>December 2026</code>, <code>Februar 2027</code></li>
+<li><strong>Standalone localized month name</strong>: <code>January</code>, <code>Dec</code>, <code>janvier</code>, <code>février</code>, <code>fevrier</code>
+    (diacritic-folded), <code>März</code>, <code>январь</code>, <code>12月</code>, <code>一月</code>, <code>12월</code>, <code>01 - January</code></li>
+</ul>
+<p>Whole-token matching ensures ordinary words like <code>Marketing</code> (not March) and <code>Maybe</code> (not May) are
+never misclassified.</p>
+<h3 id="yearly-notes-folders-year">Yearly Notes &amp; Folders (<code>year</code>)<a class="headerlink" href="#yearly-notes-folders-year" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Standalone 4-digit year</strong> (<code>1000</code>–<code>2999</code>): <code>2024</code>, <code>2025</code>, <code>2026</code>, <code>2026年</code>, <code>2026년</code></li>
+<li><strong>Embedded year</strong> (<code>1900</code>–<code>2199</code>): <code>2026 Summary</code>, <code>Year 2025</code></li>
+</ul>
+<h2 id="ancestor-year-context">Ancestor Year Context<a class="headerlink" href="#ancestor-year-context" title="Permanent link">&para;</a></h2>
+<p>When a folder path contains a year (such as <code>Journal/2026/Dec/</code>), child notes without an explicit
+year (like <code>W49.md</code> or <code>Dec 3.md</code>) automatically inherit the closest ancestor year (<code>2026</code>) so they
+sort accurately alongside dated notes like <code>2026-12-03.md</code>.</p>
+<h2 id="locale-support">Locale Support<a class="headerlink" href="#locale-support" title="Permanent link">&para;</a></h2>
+<p>Chrono Sort dynamically extracts full names, abbreviated names, contextual/genitive forms (e.g.,
+Russian <code>января</code>, Polish <code>stycznia</code>, Czech <code>ledna</code>), dot-stripped forms (<code>janv.</code> → <code>janv</code>), and
+diacritic-folded forms directly from Obsidian's bundled Moment.js—covering all 140+ supported
+Moment.js locales.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Chrono Sort Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":[],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
