@@ -10,6 +10,8 @@ Built upon the display-only CSS Flexbox approach pioneered by
 date/period recognition, per-folder include rules, configurable period note placement, and support
 for all Moment.js locales.
 
+![Comparison of Obsidian File Explorer before and after Chrono Sort](docs/assets/images/file-explorer-comparison.png)
+
 ## Features
 
 - **Years, quarters, months, weeks, and daily notes** — works on both folders and files

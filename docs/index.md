@@ -27,6 +27,8 @@ expands chronological sorting far beyond English month folders.
 
 ## Quick Example
 
+![Comparison of Obsidian File Explorer before and after Chrono Sort](assets/images/file-explorer-comparison.png)
+
 Suppose your `Journal/2026/Dec/` folder contains:
 
 - `2026-12-01.md`

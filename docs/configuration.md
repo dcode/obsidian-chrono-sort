@@ -3,6 +3,8 @@
 Open **Settings → Chrono Sort** in Obsidian to customize sorting behavior. All changes apply
 immediately to the File Explorer.
 
+![Chrono Sort settings page in Obsidian](assets/images/settings-overview.png)
+
 ## Default Sort Order
 
 Choose the default chronological direction used for all matched folders unless overridden by a
@@ -60,6 +62,8 @@ modal to configure:
 - **Period note placement**: `Use default`, `Beginning of period`, or `End of period`
 - **Include subfolders**: Recursively apply the rule to nested subfolders
 - **Enabled**: Temporarily pause a rule without deleting it
+
+![Edit folder rule modal dialog](assets/images/folder-rule-modal.png)
 
 ### Pattern Syntax
 
