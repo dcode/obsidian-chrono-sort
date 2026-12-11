@@ -190,7 +190,9 @@ function parseQuarterDate(stem: string, fallbackYear: number): ParsedDate | null
     }
   }
 
-  const quarterFirst = /(?:^|[^\p{L}\d])(?:[Qq]|quarter\s*)([1-4])[\s,_-]+(\d{4})(?!\d)/iu.exec(stem);
+  const quarterFirst = /(?:^|[^\p{L}\d])(?:[Qq]|quarter\s*)([1-4])[\s,_-]+(\d{4})(?!\d)/iu.exec(
+    stem,
+  );
   if (quarterFirst !== null) {
     const year = Number(quarterFirst[2]);
     if (year >= MIN_YEAR && year <= MAX_YEAR) {
