@@ -73,7 +73,7 @@ export default class ChronoSortPlugin extends Plugin {
   }
 
   getMoment(): MomentLike | undefined {
-    return moment as unknown as MomentLike | undefined;
+    return moment;
   }
 
   scheduleRefresh(): void {
