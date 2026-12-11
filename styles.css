@@ -27,3 +27,22 @@
 .chrono-sort-modal-error:empty {
   display: none;
 }
+
+/*
+ * Chronological ordering in the File Explorer. The plugin adds .chrono-sort-sorted to a folder's
+ * children container and sets these custom properties on it and on each dated row; files on
+ * disk are never touched.
+ */
+.nav-folder-children.chrono-sort-sorted {
+  --chrono-sort-order: initial;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-folder-children.chrono-sort-sorted > .nav-folder {
+  order: var(--chrono-sort-order, var(--chrono-sort-folder-order));
+}
+
+.nav-folder-children.chrono-sort-sorted > .nav-file {
+  order: var(--chrono-sort-order, var(--chrono-sort-file-order));
+}

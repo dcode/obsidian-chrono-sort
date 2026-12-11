@@ -32,6 +32,21 @@ if (typeof HTMLElement !== "undefined") {
     return el;
   };
 
+  HTMLElement.prototype.toggleClass = function toggleClass(
+    classes: string | string[],
+    value: boolean,
+  ): void {
+    for (const cls of Array.isArray(classes) ? classes : [classes]) {
+      this.classList.toggle(cls, value);
+    }
+  };
+
+  HTMLElement.prototype.setCssProps = function setCssProps(props: Record<string, string>): void {
+    for (const [name, value] of Object.entries(props)) {
+      this.style.setProperty(name, value);
+    }
+  };
+
   HTMLElement.prototype.createDiv = function createDiv(options?: {
     cls?: string;
     text?: string;
@@ -79,10 +94,18 @@ export interface MockVault {
   trigger(event: string): void;
 }
 
+export interface MockLeaf {
+  view: { containerEl: HTMLElement };
+}
+
 export interface MockWorkspace {
   layoutReadyCallbacks: (() => void)[];
+  leaves: Map<string, MockLeaf[]>;
   onLayoutReady(callback: () => void): void;
   triggerLayoutReady(): void;
+  getLeavesOfType(viewType: string): MockLeaf[];
+  on(event: string, callback: () => void): EventRef;
+  trigger(event: string): void;
 }
 
 export interface App {
@@ -93,6 +116,8 @@ export interface App {
 export function createMockApp(files: TAbstractFile[] = []): App {
   const listeners = new Map<string, (() => void)[]>();
   const layoutReadyCallbacks: (() => void)[] = [];
+  const workspaceListeners = new Map<string, (() => void)[]>();
+  const leaves = new Map<string, MockLeaf[]>();
 
   return {
     vault: {
@@ -116,11 +141,26 @@ export function createMockApp(files: TAbstractFile[] = []): App {
     },
     workspace: {
       layoutReadyCallbacks,
+      leaves,
       onLayoutReady(callback: () => void): void {
         layoutReadyCallbacks.push(callback);
       },
       triggerLayoutReady(): void {
         for (const cb of layoutReadyCallbacks) {
+          cb();
+        }
+      },
+      getLeavesOfType(viewType: string): MockLeaf[] {
+        return leaves.get(viewType) ?? [];
+      },
+      on(event: string, callback: () => void): EventRef {
+        const list = workspaceListeners.get(event) ?? [];
+        list.push(callback);
+        workspaceListeners.set(event, list);
+        return { name: event, callback };
+      },
+      trigger(event: string): void {
+        for (const cb of workspaceListeners.get(event) ?? []) {
           cb();
         }
       },
