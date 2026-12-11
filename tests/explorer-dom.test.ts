@@ -1,3 +1,5 @@
+// Installs the mocked Obsidian DOM helpers (setCssProps, toggleClass) on HTMLElement.
+import "obsidian";
 import { describe, expect, it } from "vitest";
 import {
   applySortPlan,
