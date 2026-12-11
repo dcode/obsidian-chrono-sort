@@ -6,28 +6,24 @@ import type { ChronoSortSettings, LocaleIndex, ParsedDate, VaultItem } from "./t
 const MIN_CHRONOLOGICAL_ITEMS = 2;
 const BAND_PADDING = 10_000;
 
-export function escapeCssString(value: string): string {
-  const escaped = value
-    .replace(/\\/gu, "\\\\")
-    .replace(/"/gu, '\\"')
-    .replace(/\n/gu, "\\a ")
-    .replace(/\r/gu, "\\d ");
-  return `"${escaped}"`;
+/** Flex `order` values for one File Explorer folder whose children Chrono Sort reorders. */
+export interface ContainerSortPlan {
+  /** Order for child folders without a recognised date. */
+  folderOrder: number;
+  /** Order for child files without a recognised date. */
+  fileOrder: number;
 }
 
-function folderRowSelector(path: string): string {
-  return `.nav-folder:has(> .nav-folder-title[data-path=${escapeCssString(path)}])`;
+/** Display-only ordering for the File Explorer, keyed by vault path. */
+export interface SortPlan {
+  /** Sorted folders, keyed by normalised folder path ("" for the vault root). */
+  containers: Map<string, ContainerSortPlan>;
+  /** Explicit order for each dated child of a sorted folder, keyed by its vault path. */
+  rows: Map<string, number>;
 }
 
-function fileRowSelector(path: string): string {
-  return `.nav-file:has(> .nav-file-title[data-path=${escapeCssString(path)}])`;
-}
-
-function containerSelector(parentPath: string): string {
-  if (parentPath.length === 0) {
-    return ".nav-folder.mod-root > .nav-folder-children";
-  }
-  return `${folderRowSelector(parentPath)} > .nav-folder-children`;
+export function emptySortPlan(): SortPlan {
+  return { containers: new Map(), rows: new Map() };
 }
 
 interface DatedVaultItem {
@@ -56,11 +52,11 @@ function collectDatedItems(
   return dated;
 }
 
-export function buildCss(
+export function buildSortPlan(
   items: readonly VaultItem[],
   settings: ChronoSortSettings,
   localeIndex: LocaleIndex,
-): string {
+): SortPlan {
   const byParent = new Map<string, VaultItem[]>();
   for (const item of items) {
     const parent = normalizePath(item.parentPath);
@@ -72,10 +68,9 @@ export function buildCss(
     }
   }
 
-  const blocks: string[] = [];
-  const sortedEntries = [...byParent.entries()].sort(([a], [b]) => a.localeCompare(b));
+  const plan = emptySortPlan();
 
-  for (const [parentPath, children] of sortedEntries) {
+  for (const [parentPath, children] of byParent) {
     const config = resolveFolderConfig(parentPath, children, settings, localeIndex);
     if (config === null) {
       continue;
@@ -98,32 +93,23 @@ export function buildCss(
     const sortedFolders = shouldSortFolders ? sortChronologicalItems(datedFolders, config) : [];
     const sortedFiles = shouldSortFiles ? sortChronologicalItems(datedFiles, config) : [];
 
-    const nonDateFolderOrder = Math.max(BAND_PADDING, sortedFolders.length + 1);
-    const fileBaseOrder = nonDateFolderOrder + BAND_PADDING;
-    const nonDateFileOrder = Math.max(
+    const folderOrder = Math.max(BAND_PADDING, sortedFolders.length + 1);
+    const fileBaseOrder = folderOrder + BAND_PADDING;
+    const fileOrder = Math.max(
       fileBaseOrder + BAND_PADDING,
       fileBaseOrder + sortedFiles.length + 1,
     );
 
-    const container = containerSelector(parentPath);
-    blocks.push(`${container} {\n  display: flex;\n  flex-direction: column;\n}`);
-    blocks.push(
-      `${container} > .nav-folder {\n  order: ${nonDateFolderOrder};\n}\n\n` +
-        `${container} > .nav-file {\n  order: ${nonDateFileOrder};\n}`,
-    );
+    plan.containers.set(parentPath, { folderOrder, fileOrder });
 
     for (const [index, entry] of sortedFolders.entries()) {
-      blocks.push(
-        `${container} > ${folderRowSelector(entry.item.path)} {\n  order: ${index + 1};\n}`,
-      );
+      plan.rows.set(entry.item.path, index + 1);
     }
 
     for (const [index, entry] of sortedFiles.entries()) {
-      blocks.push(
-        `${container} > ${fileRowSelector(entry.item.path)} {\n  order: ${fileBaseOrder + index + 1};\n}`,
-      );
+      plan.rows.set(entry.item.path, fileBaseOrder + index + 1);
     }
   }
 
-  return blocks.length > 0 ? `${blocks.join("\n\n")}\n` : "";
+  return plan;
 }

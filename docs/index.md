@@ -21,9 +21,9 @@ expands chronological sorting far beyond English month folders.
     `Journal/[MMM]/[YYYY-MM-DD]` (descending).
 - **Full Moment.js locale support**: Automatically uses Obsidian's bundled `moment.js` (supporting
     140+ locales) without bundling Moment into the plugin.
-- **Non-destructive display-only sorting**: Injects a single CSS `<style>` element using Flexbox
-    `order`. Disable the plugin at any time and your vault returns immediately to Obsidian's native
-    order.
+- **Non-destructive display-only sorting**: Uses Flexbox `order` from the plugin's `styles.css`,
+    driven by CSS custom properties on File Explorer rows. Disable the plugin at any time and your
+    vault returns immediately to Obsidian's native order.
 
 ## Quick Example
 

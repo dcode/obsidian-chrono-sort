@@ -2,34 +2,38 @@
 
 ## Display-Only CSS Ordering
 
-Chrono Sort never reads note contents, renames files, or modifies anything on disk. Instead, it
-maintains a single `<style id="chrono-sort-styles">` element in Obsidian's document head.
+Chrono Sort never reads note contents, renames files, or modifies anything on disk. All of its
+styling ships in the plugin's `styles.css`; at runtime it only adds one class and a few CSS custom
+properties to the File Explorer's own elements.
 
-For each eligible folder in the File Explorer, Chrono Sort switches that folder's
-`.nav-folder-children` container to a vertical Flexbox column
-(`display: flex; flex-direction: column;`) and assigns CSS `order` values targeted by Obsidian's
-`data-path` attributes:
+For each eligible folder, Chrono Sort adds `chrono-sort-sorted` to that folder's
+`.nav-folder-children` container, which `styles.css` turns into a vertical Flexbox column. Each
+row's CSS `order` comes from custom properties:
 
 ```css
-.nav-folder:has(> .nav-folder-title[data-path="Journal/2026/Dec"]) > .nav-folder-children {
+.nav-folder-children.chrono-sort-sorted {
+  --chrono-sort-order: initial;
   display: flex;
   flex-direction: column;
 }
 
-.nav-folder:has(> .nav-folder-title[data-path="Journal/2026/Dec"]) > .nav-folder-children > .nav-folder {
-  order: 10000;
+.nav-folder-children.chrono-sort-sorted > .nav-folder {
+  order: var(--chrono-sort-order, var(--chrono-sort-folder-order));
 }
 
-.nav-folder:has(> .nav-folder-title[data-path="Journal/2026/Dec"]) > .nav-folder-children > .nav-file {
-  order: 30000;
-}
-
-.nav-folder:has(> .nav-folder-title[data-path="Journal/2026/Dec"]) > .nav-folder-children > .nav-file:has(> .nav-file-title[data-path="Journal/2026/Dec/2026-W49.md"]) {
-  order: 20001;
+.nav-folder-children.chrono-sort-sorted > .nav-file {
+  order: var(--chrono-sort-order, var(--chrono-sort-file-order));
 }
 ```
 
-Vault root sorting targets `.nav-folder.mod-root > .nav-folder-children`.
+- `--chrono-sort-folder-order` and `--chrono-sort-file-order` are set on the sorted container and
+    place undated folders (for example `10000`) and undated files (for example `30000`).
+- `--chrono-sort-order` is set on each dated folder or file row (for example `20001` for the first
+    dated note) and takes precedence over the container defaults.
+
+The vault root is handled the same way through `.nav-folder.mod-root > .nav-folder-children`.
+Unloading the plugin removes the class and properties, returning the File Explorer to its native
+order.
 
 ## Grouping & Threshold Safeguards
 
@@ -47,3 +51,6 @@ Vault root sorting targets `.nav-folder.mod-root > .nav-folder-children`.
 Chrono Sort listens to Obsidian's `create`, `delete`, and `rename` vault events and coalesces bursts
 (such as syncs or folder moves) with a 150 ms debounce. You can also trigger an immediate refresh at
 any time via the **Refresh chronological sort** command in the Command Palette.
+
+The File Explorer creates rows lazily, for example when you expand a folder. Chrono Sort watches
+each open File Explorer for new rows and applies the current order to them as they appear.
