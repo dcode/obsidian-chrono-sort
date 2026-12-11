@@ -116,7 +116,7 @@ export function extractContextYear(parentPath: string): number | undefined {
         return year;
       }
     }
-    const embeddedMatch = /(?<!\d)(\d{4})(?!\d)/u.exec(segment);
+    const embeddedMatch = /(?:^|\D)(\d{4})(?!\d)/u.exec(segment);
     if (embeddedMatch !== null) {
       const year = Number(embeddedMatch[1]);
       if (year >= MIN_EMBEDDED_YEAR && year <= MAX_EMBEDDED_YEAR) {
@@ -128,7 +128,7 @@ export function extractContextYear(parentPath: string): number | undefined {
 }
 
 function parseNumericFullDate(stem: string): ParsedDate | null {
-  const cjk = /(?<!\d)(\d{4})\s*[年년]\s*(\d{1,2})\s*[月월]\s*(\d{1,2})\s*[日일]/u.exec(stem);
+  const cjk = /(?:^|\D)(\d{4})\s*[年년]\s*(\d{1,2})\s*[月월]\s*(\d{1,2})\s*[日일]/u.exec(stem);
   if (cjk !== null) {
     const year = Number(cjk[1]);
     const month = Number(cjk[2]);
@@ -138,7 +138,7 @@ function parseNumericFullDate(stem: string): ParsedDate | null {
     }
   }
 
-  const delimited = /(?<!\d)(\d{4})([-._])(\d{1,2})\2(\d{1,2})(?!\d)/u.exec(stem);
+  const delimited = /(?:^|\D)(\d{4})([-._])(\d{1,2})\2(\d{1,2})(?!\d)/u.exec(stem);
   if (delimited !== null) {
     const year = Number(delimited[1]);
     const month = Number(delimited[3]);
@@ -148,7 +148,7 @@ function parseNumericFullDate(stem: string): ParsedDate | null {
     }
   }
 
-  const compact = /(?<!\d)(\d{4})(\d{2})(\d{2})(?!\d)/u.exec(stem);
+  const compact = /(?:^|\D)(\d{4})(\d{2})(\d{2})(?!\d)/u.exec(stem);
   if (compact !== null) {
     const year = Number(compact[1]);
     const month = Number(compact[2]);
@@ -162,17 +162,17 @@ function parseNumericFullDate(stem: string): ParsedDate | null {
 }
 
 function parseWeekDate(stem: string, fallbackYear: number): ParsedDate | null {
-  const yearFirst = /(?<!\d)(\d{4})[\s_-]*(?:[Ww]|week\s*)(\d{1,2})(?!\d)/iu.exec(stem);
+  const yearFirst = /(?:^|\D)(\d{4})[\s_-]*(?:[Ww]|week\s*)(\d{1,2})(?!\d)/iu.exec(stem);
   if (yearFirst !== null) {
     return makeWeek(Number(yearFirst[1]), Number(yearFirst[2]), true);
   }
 
-  const weekFirst = /(?<![\p{L}\d])(?:[Ww]|week\s*)(\d{1,2})[\s,_-]+(\d{4})(?!\d)/iu.exec(stem);
+  const weekFirst = /(?:^|[^\p{L}\d])(?:[Ww]|week\s*)(\d{1,2})[\s,_-]+(\d{4})(?!\d)/iu.exec(stem);
   if (weekFirst !== null) {
     return makeWeek(Number(weekFirst[2]), Number(weekFirst[1]), true);
   }
 
-  const standalone = /(?<![\p{L}\d])(?:[Ww](\d{1,2})|week\s+(\d{1,2}))(?![\p{L}\d])/iu.exec(stem);
+  const standalone = /(?:^|[^\p{L}\d])(?:[Ww](\d{1,2})|week\s+(\d{1,2}))(?![\p{L}\d])/iu.exec(stem);
   if (standalone !== null) {
     const weekStr = standalone[1] ?? standalone[2];
     return makeWeek(fallbackYear, Number(weekStr), false);
@@ -182,7 +182,7 @@ function parseWeekDate(stem: string, fallbackYear: number): ParsedDate | null {
 }
 
 function parseQuarterDate(stem: string, fallbackYear: number): ParsedDate | null {
-  const yearFirst = /(?<!\d)(\d{4})[\s_-]*(?:[Qq]|quarter\s*)([1-4])(?![\p{L}\d])/iu.exec(stem);
+  const yearFirst = /(?:^|\D)(\d{4})[\s_-]*(?:[Qq]|quarter\s*)([1-4])(?![\p{L}\d])/iu.exec(stem);
   if (yearFirst !== null) {
     const year = Number(yearFirst[1]);
     if (year >= MIN_YEAR && year <= MAX_YEAR) {
@@ -190,7 +190,7 @@ function parseQuarterDate(stem: string, fallbackYear: number): ParsedDate | null
     }
   }
 
-  const quarterFirst = /(?<![\p{L}\d])(?:[Qq]|quarter\s*)([1-4])[\s,_-]+(\d{4})(?!\d)/iu.exec(stem);
+  const quarterFirst = /(?:^|[^\p{L}\d])(?:[Qq]|quarter\s*)([1-4])[\s,_-]+(\d{4})(?!\d)/iu.exec(stem);
   if (quarterFirst !== null) {
     const year = Number(quarterFirst[2]);
     if (year >= MIN_YEAR && year <= MAX_YEAR) {
@@ -198,7 +198,7 @@ function parseQuarterDate(stem: string, fallbackYear: number): ParsedDate | null
     }
   }
 
-  const standalone = /(?<![\p{L}\d])(?:[Qq]([1-4])|quarter\s+([1-4]))(?![\p{L}\d])/iu.exec(stem);
+  const standalone = /(?:^|[^\p{L}\d])(?:[Qq]([1-4])|quarter\s+([1-4]))(?![\p{L}\d])/iu.exec(stem);
   if (standalone !== null) {
     const quarterStr = standalone[1] ?? standalone[2];
     return makeQuarter(fallbackYear, Number(quarterStr), false);
@@ -208,7 +208,7 @@ function parseQuarterDate(stem: string, fallbackYear: number): ParsedDate | null
 }
 
 function parseNumericMonthDate(stem: string): ParsedDate | null {
-  const cjk = /(?<!\d)(\d{4})\s*[年년]\s*(\d{1,2})\s*[月월]/u.exec(stem);
+  const cjk = /(?:^|\D)(\d{4})\s*[年년]\s*(\d{1,2})\s*[月월]/u.exec(stem);
   if (cjk !== null) {
     const year = Number(cjk[1]);
     const month = Number(cjk[2]);
@@ -217,7 +217,7 @@ function parseNumericMonthDate(stem: string): ParsedDate | null {
     }
   }
 
-  const delimited = /(?<!\d)(\d{4})[-._](\d{2})(?!\d)/u.exec(stem);
+  const delimited = /(?:^|\D)(\d{4})[-._](\d{2})(?!\d)/u.exec(stem);
   if (delimited !== null) {
     const year = Number(delimited[1]);
     const month = Number(delimited[2]);
@@ -399,7 +399,7 @@ function parseYearDate(stem: string): ParsedDate | null {
     }
   }
 
-  const embedded = /(?<!\d)(\d{4})(?!\d)/u.exec(trimmed);
+  const embedded = /(?:^|\D)(\d{4})(?!\d)/u.exec(trimmed);
   if (embedded !== null) {
     const year = Number(embedded[1]);
     if (year >= MIN_EMBEDDED_YEAR && year <= MAX_EMBEDDED_YEAR) {
