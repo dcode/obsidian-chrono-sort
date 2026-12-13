@@ -1,7 +1,7 @@
 {
   "id": "chrono-sort",
   "name": "Chrono Sort",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minAppVersion": "1.5.1",
   "description": "Sort date-based folders and files chronologically in the File Explorer with locale support, per-folder rules, and configurable period note placement.",
   "author": "dcode",
